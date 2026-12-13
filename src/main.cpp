@@ -4,7 +4,15 @@
 #include <Geode/modify/LevelEditorLayer.hpp>
 #include <Geode/modify/EditorPauseLayer.hpp>
 
-class $modify(EditorPauseLayer) {
+class $modify(MyLevelEditorLayer, LevelEditorLayer) {
+    void removeSpecial(GameObject* p0) {
+        if (auto editor = MyEditorUI::get()) {
+            p0->stopAllActions();
+            editor->removeObjectToFix(p0);
+            editor->removeObjectToDelete(p0);
+        }
+        LevelEditorLayer::removeSpecial(p0);
+    }
 
     void cleanupActions() {
         if (auto editor = LevelEditorLayer::get()) {
@@ -28,26 +36,19 @@ class $modify(EditorPauseLayer) {
         }
     }
 
-    void saveLevel() {
+    bool saveLevel() {
         cleanupActions();
-        EditorPauseLayer::saveLevel();
+        auto ret = LevelEditorLayer::saveLevel();
         restoreActions();
-    }
-
-    void onExitNoSave(cocos2d::CCObject* sender) {
-        cleanupActions();
-        EditorPauseLayer::onExitNoSave(sender);
+        return ret;
     }
 };
 
-class $modify(LevelEditorLayer) {
-    void removeSpecial(GameObject* p0) {
-        if (auto editor = MyEditorUI::get()) {
-            p0->stopAllActions();
-            editor->removeObjectToFix(p0);
-            editor->removeObjectToDelete(p0);
-        }
-        LevelEditorLayer::removeSpecial(p0);
+class $modify(EditorPauseLayer) {
+
+    void onExitNoSave(cocos2d::CCObject* sender) {
+        static_cast<MyLevelEditorLayer*>(LevelEditorLayer::get())->cleanupActions();
+        EditorPauseLayer::onExitNoSave(sender);
     }
 };
 

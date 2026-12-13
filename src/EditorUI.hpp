@@ -20,9 +20,6 @@ class $modify(MyEditorUI, EditorUI) {
 	static MyEditorUI* get();
 
 	bool init(LevelEditorLayer* lel);
-	void reloadButtonBar(EditButtonBar* buttonBar);
-	void createMoveMenu();
-	void onKablammo(CCObject* sender);
 	void objectUpdate(float dt);
 	void addObjectToDelete(GameObject* object);
 	bool hasObjectToDelete(GameObject* object);

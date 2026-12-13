@@ -42,20 +42,20 @@ void MyTextGameObject::setupKablammo() {
     }
 }
 
-gd::string MyTextGameObject::getSaveString(GJBaseGameLayer* p0) {
+std::string MyTextGameObject::getSaveString(GJBaseGameLayer* p0) {
     if (m_fields->m_kablammoObject) {
         return "";
     }
     return TextGameObject::getSaveString(p0);
 }
 
-void MyTextGameObject::customObjectSetup(gd::vector<gd::string>& p0, gd::vector<void*>& p1) {
+void MyTextGameObject::customObjectSetup(std::vector<std::string>& p0, std::vector<void*>& p1) {
     TextGameObject::customObjectSetup(p0, p1);
     if (!LevelEditorLayer::get()) return;
     setupKablammo();
 }
 
-void MyTextGameObject::updateTextObject(gd::string p0, bool p1) {
+void MyTextGameObject::updateTextObject(std::string p0, bool p1) {
     TextGameObject::updateTextObject(p0, p1);
     if (!LevelEditorLayer::get()) return;
     setupKablammo();

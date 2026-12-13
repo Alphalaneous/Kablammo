@@ -27,7 +27,7 @@ bool BoomLayer::init(float heightOffset) {
     setPosition({winSize.width + 5, heightOffset + 5});
     setZOrder(1000);
 
-    m_statsArea = TextArea::create("N/A\nRadius: <cg>N/A</c>\nFuse: <cg>N/A</c>", "bigFont.fnt", 0.3f, 75, {0.f, 1.f}, 10, false);
+    m_statsArea = TextArea::create("N/A\nRadius: <cg>N/A</c>\nFuse: <cg>N/A</c>", "bigFont.fnt", 0.3f, 75, {0.f, 1.f}, 10, false, 0);
     m_statsArea->setAnchorPoint({0.f, 1.f});
     m_statsArea->setPosition({10, getContentHeight() - 15});
 
@@ -270,7 +270,7 @@ void BoomLayer::ccTouchEnded(cocos2d::CCTouch *pTouch, cocos2d::CCEvent *pEvent)
 
         CCPoint localPosAR = editorUI->m_editorLayer->m_objectLayer->convertToNodeSpace(pTouch->getLocation());
         float posX = localPosAR.x;
-        float posY = localPosAR.y - editorUI->m_toolbarHeight / editorUI->m_positionSlider->getScale();
+        float posY = localPosAR.y - 90.f;
         
         if (grabbed) {
             std::string obj = fmt::format("1,914,2,{},3,{},21,1011,31,{},24,11", posX, posY, utils::base64::encode(fmt::format("kablammo:{}", grabbed->m_data.identifier)));

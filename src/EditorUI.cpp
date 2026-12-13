@@ -1,23 +1,9 @@
 #include "EditorUI.hpp"
 #include <Geode/utils/base64.hpp>
+#include <alphalaneous.editortab_api/API.hpp>
 
 MyEditorUI* MyEditorUI::get() {
     return static_cast<MyEditorUI*>(EditorUI::get());
-}
-
-void MyEditorUI::reloadButtonBar(EditButtonBar* buttonBar) {
-    auto rows = GameManager::get()->getIntGameVariable("0049");
-    auto cols = GameManager::get()->getIntGameVariable("0050");
-    buttonBar->reloadItems(rows, cols);
-}
-
-void MyEditorUI::createMoveMenu() {
-    EditorUI::createMoveMenu();
-
-    auto btn = getSpriteButton("standard-bomb.png"_spr, menu_selector(MyEditorUI::onKablammo), nullptr, 0.9f);
-    btn->setID("kablammo-menu-button"_spr);
-    m_editButtonBar->m_buttonArray->addObject(btn);
-    reloadButtonBar(m_editButtonBar);
 }
 
 void MyEditorUI::onPlaytest(CCObject* sender) {
@@ -47,6 +33,22 @@ bool MyEditorUI::init(LevelEditorLayer* lel) {
     addChild(fields->m_boomLayer);
 
     schedule(schedule_selector(MyEditorUI::objectUpdate));
+
+    auto btn = alpha::editor_tabs::createEditButton(CCSprite::createWithSpriteFrameName("standard-bomb.png"_spr), 1, [this, fields] (auto sender) {
+        if (fields->m_boomLayer->m_showing) {
+            fields->m_boomLayer->hide();
+        }
+        else {
+            fields->m_boomLayer->show();
+        }
+    });
+    btn->setID("kablammo-menu-button"_spr);
+
+    auto editMode = alpha::editor_tabs::getMode(alpha::editor_tabs::Edit);
+    auto editTab = editMode->getTab("edit");
+    if (editTab) {
+        editTab->getNode()->addItem(btn);
+    }
     
     return true;
 }
@@ -113,14 +115,3 @@ void MyEditorUI::objectUpdate(float dt) {
 
     fields->m_objectsToRemove.clear();
 };
-
-void MyEditorUI::onKablammo(CCObject* sender) {
-    auto fields = m_fields.self();
-
-    if (fields->m_boomLayer->m_showing) {
-        fields->m_boomLayer->hide();
-    }
-    else {
-        fields->m_boomLayer->show();
-    }
-}
